@@ -18564,6 +18564,281 @@ function Enable-DarkTitleBar {
     })
 }
 
+# Interface language: the file is kept ASCII so PS 5.1 reads it correctly.
+# Chinese strings are stored as UTF-8 Base64 and decoded once at startup.
+function ConvertFrom-ZeroHookBase64 {
+    param([string]$Value)
+    return [System.Text.Encoding]::UTF8.GetString([Convert]::FromBase64String($Value))
+}
+
+$Script:ZeroHookZhMap = @{}
+$Script:ZeroHookEnMap = @{}
+foreach ($pair in @(
+    @('Overlay & app FPS cost', '5Y+g5Yqg5bGC5LiO5bqU55SoIEZQUyDlvIDplIA='),
+    @('Start menu shortcut', '5byA5aeL6I+c5Y2V5b+r5o235pa55byP'),
+    @('Check for updates on start', '5ZCv5Yqo5pe25qOA5p+l5pu05paw'),
+    @('Install updates automatically', '6Ieq5Yqo5a6J6KOF5pu05paw'),
+    @('Guide', '5L2/55So5oyH5Y2X'),
+    @('How ZeroHook works and everything it can block', 'WmVyb0hvb2sg55qE5bel5L2c5Y6f55CG5Y+K5Y+v5oum5oiq55qE5YWo6YOo5YaF5a65'),
+    @('Patch notes', '5pu05paw6K+05piO'),
+    @('What''s new in this version', '5q2k54mI5pys55qE5pu05paw5YaF5a65'),
+    @('Share System Scan', '5YiG5Lqr57O757uf5omr5o+P'),
+    @('BUG REPORTS', '6ZSZ6K+v5oql5ZGK'),
+    @('For bug reports. GS may ask you for these.', '55So5LqO6ZSZ6K+v5oql5ZGK77yMR1Mg5Y+v6IO95Lya6KaB5rGC5o+Q5L6b6L+Z5Lqb44CC'),
+    @('Save Report', '5L+d5a2Y5oql5ZGK'),
+    @('Open Logs', '5omT5byA5pel5b+X'),
+    @('Debug Mode', '6LCD6K+V5qih5byP'),
+    @('PROFILE BACKUP', '6YWN572u5aSH5Lu9'),
+    @('Export Profile...', '5a+85Ye66YWN572uLi4u'),
+    @('Import Profile...', '5a+85YWl6YWN572uLi4u'),
+    @('Check GitHub for a newer ZeroHook', '5ZyoIEdpdEh1YiDkuIrmo4Dmn6UgWmVyb0hvb2sg5paw54mI5pys'),
+    @('Check for updates', '5qOA5p+l5pu05paw'),
+    @('Bloat and overlay blocker with live game DLL hook detection', '6IeD6IK/6L2v5Lu25LiO6YGu5oyh5bGC5oum5oiq5bel5YW377yM5pSv5oyB5ri45oiPIERMTCDms6jlhaXlrp7ml7bmo4DmtYs='),
+    @('Bloat & Overlay Blocker', '6IeD6IK/6L2v5Lu25LiO6YGu5oyh5bGC5oum5oiq'),
+    @('TOTAL', '5oC76K6h'),
+    @('SCANNING...', '5omr5o+P5LitLi4u'),
+    @('STARTUP AUTO-BLOCK', '5ZCv5Yqo6Ieq5Yqo5oum5oiq'),
+    @('Click for task details', '54K55Ye75p+l55yL5Lu75Yqh6K+m5oOF'),
+    @('OVERLAY & CAPTURE HOOKS', '6YGu5oyh5bGC5LiO5oiq5Zu+6ZKp5a2Q'),
+    @('Steam, Discord, NVIDIA, OBS, Game DVR...', 'U3RlYW3jgIFEaXNjb3Jk44CBTlZJRElB44CBT0JT44CB5ri45oiPIERWUi4uLg=='),
+    @('VULKAN LAYERS', 'VnVsa2FuIOWbvuWxgg=='),
+    @('Implicit layers loaded into Vulkan games', '6L295YWlIFZ1bGthbiDmuLjmiI/nmoTpmpDlvI/lm77lsYI='),
+    @('RGB, UTILITY & AI SERVICES', 'UkdC44CB5bel5YW35LiOIEFJIOacjeWKoQ=='),
+    @('MSI, ASUS, Corsair, Razer, Claude, ChatGPT...', 'TVNJ44CB5Y2O56GV44CB5rW355uX6Ii544CB6Zu36JuH44CBQ2xhdWRl44CBQ2hhdEdQVC4uLg=='),
+    @('STARTUP APPS & TASKS', '5ZCv5Yqo5bqU55So5LiO5Lu75Yqh'),
+    @('Run keys, shortcuts and tasks', '5rOo5YaM6KGo5ZCv5Yqo6aG544CB5b+r5o235pa55byP5LiO5Lu75Yqh'),
+    @('WINDOWS & BROWSER SETTINGS', 'V2luZG93cyDkuI7mtY/op4jlmajorr7nva4='),
+    @('Policies, Steam web views and tweaks', '562W55Wl44CBU3RlYW0g572R6aG16KeG5Zu+5LiO6LCD5pW0'),
+    @('NONE FOUND', '5pyq5Y+R546w'),
+    @('NOTHING FOUND', '5pyq5Y+R546w6aG555uu'),
+    @('NOT SET', '5pyq6K6+572u'),
+    @('Block Everything', '5YWo6YOo5oum5oiq'),
+    @('Block Overlay Hooks Only', '5LuF5oum5oiq6YGu5oyh5bGC6ZKp5a2Q'),
+    @('Block Selected...', '6YCJ5oup5oCn5oum5oiqLi4u'),
+    @('Exclusions List...', '5o6S6Zmk5YiX6KGoLi4u'),
+    @('Restore Everything', '5YWo6YOo5oGi5aSN'),
+    @('Restore Selected...', '6YCJ5oup5oCn5oGi5aSNLi4u'),
+    @('Block:', '5oum5oiq77ya'),
+    @('Steam web helper', 'U3RlYW0g572R6aG15Yqp5omL'),
+    @('AI services', 'QUkg5pyN5Yqh'),
+    @('Telemetry', '6YGl5rWL'),
+    @('Windows extras', 'V2luZG93cyDpmYTliqDpobk='),
+    @('Updaters', '5pu05paw56iL5bqP'),
+    @('Browser AI models', '5rWP6KeI5ZmoIEFJIOaooeWeiw=='),
+    @('Privacy', '6ZqQ56eB'),
+    @('Game Bar background', '5ri45oiP5qCP5ZCO5Y+w'),
+    @('NVIDIA telemetry', 'TlZJRElBIOmBpea1iw=='),
+    @('AMD overlay', 'QU1EIOmBruaMoeWxgg=='),
+    @('AMD External Events', 'QU1EIOWklumDqOS6i+S7tg=='),
+    @('Office push', 'T2ZmaWNlIOaOqOmAgQ=='),
+    @('More:', '5pu05aSa77ya'),
+    @('RGB protector: Off', 'UkdCIOS/neaKpO+8muWFs+mXrQ=='),
+    @('Windows tweaks: Off', 'V2luZG93cyDosIPmlbTvvJrlhbPpl60='),
+    @('Game Mode list', '5ri45oiP5qih5byP5YiX6KGo'),
+    @('Game launchers: Off', '5ri45oiP5ZCv5Yqo5Zmo77ya5YWz6Zet'),
+    @('Controllers', '5omL5p+E'),
+    @('OC / UV & GPU tools', '6LaF6aKRIC8g6ZmN5Y6L5LiOIEdQVSDlt6Xlhbc='),
+    @('Running apps (0)', '6L+Q6KGM5Lit55qE5bqU55SoICgwKQ=='),
+    @('Overlay status', '6YGu5oyh5bGC54q25oCB'),
+    @('Auto-Run: ?', '6Ieq5Yqo6L+Q6KGM77yaPw=='),
+    @('App filter', '5bqU55So562b6YCJ'),
+    @('Reset View', '6YeN572u6KeG5Zu+'),
+    @('Full Rescan', '5a6M5YWo6YeN5paw5omr5o+P'),
+    @('ACTIVITY & SCAN LOG - ALL APPS & ITEMS', '5rS75Yqo5LiO5omr5o+P5pel5b+XIC0g5omA5pyJ5bqU55So5LiO6aG555uu'),
+    @('Live DLL Hooks', '5a6e5pe2IERMTCDms6jlhaU='),
+    @('Target process', '55uu5qCH6L+b56iL'),
+    @('Pick game window (3s)', '6YCJ5Y+W5ri45oiP56qX5Y+j77yIMyDnp5LvvIk='),
+    @('Reload Processes', '6YeN5paw5Yqg6L296L+b56iL'),
+    @('Start watching', '5byA5aeL55uR5rWL'),
+    @('Scan once', '5omr5o+P5LiA5qyh'),
+    @('Clear Hook Log', '5riF56m66ZKp5a2Q5pel5b+X'),
+    @('Copy summary', '5aSN5Yi25pGY6KaB'),
+    @('Defender Exclude...', '5re75YqgIERlZmVuZGVyIOaOkumZpC4uLg=='),
+    @('Auto-attach to games', '6Ieq5Yqo6ZmE5Yqg5Yiw5ri45oiP'),
+    @('Interval', '6Ze06ZqU'),
+    @('IDLE - Choose a game, or click Pick game window (3s)', '56m66ZeyIC0g6YCJ5oup5ri45oiP77yM5oiW54K55Ye74oCc6YCJ5Y+W5ri45oiP56qX5Y+j77yIMyDnp5LvvInigJ0='),
+    @('OUTSIDE HOOKS LOADED', '5bey5Yqg6L2955qE5aSW6YOo6ZKp5a2Q'),
+    @('DLLS LOADED', '5bey5Yqg6L2955qEIERMTA=='),
+    @('WINDOWS BACKGROUND RECORDING', 'V2luZG93cyDlkI7lj7DlvZXliLY='),
+    @('GAME MODE', '5ri45oiP5qih5byP'),
+    @('Defender Exclusions', 'RGVmZW5kZXIg5o6S6Zmk6aG5'),
+    @('WINDOWS DEFENDER STATUS', 'V2luZG93cyBEZWZlbmRlciDnirbmgIE='),
+    @('LOADING...', '5Yqg6L295LitLi4u'),
+    @('Checking Windows Defender...', '5q2j5Zyo5qOA5p+lIFdpbmRvd3MgRGVmZW5kZXIuLi4='),
+    @('EXCLUDED FOLDERS & FILES', '5bey5o6S6Zmk55qE5paH5Lu25aS55LiO5paH5Lu2'),
+    @('Folders and files Defender doesn''t scan', 'RGVmZW5kZXIg5LiN5omr5o+P55qE5paH5Lu25aS55LiO5paH5Lu2'),
+    @('EXCLUDED EXECUTABLES (PROCESS)', '5bey5o6S6Zmk55qE5Y+v5omn6KGM5paH5Lu277yI6L+b56iL77yJ'),
+    @('Excluded as processes', '5L2c5Li66L+b56iL5o6S6Zmk'),
+    @('+ Add Folder...', 'KyDmt7vliqDmlofku7blpLkuLi4='),
+    @('+ Add Executable (.exe)...', 'KyDmt7vliqDlj6/miafooYzmlofku7YgKC5leGUpLi4u'),
+    @('+ Pick Running Game...', 'KyDpgInlj5bov5DooYzkuK3nmoTmuLjmiI8uLi4='),
+    @('Refresh', '5Yi35paw'),
+    @('Remove ZeroHook Exclusions', '56e76ZmkIFplcm9Ib29rIOaOkumZpOmhuQ=='),
+    @('Clean up uninstalled', '5riF55CG5bey5Y246L296aG5'),
+    @('Remove Selected...', '56e76Zmk6YCJ5Lit6aG5Li4u'),
+    @('Also exclude the .exe file itself', '5ZCM5pe25o6S6ZmkIC5leGUg5paH5Lu25pys6Lqr'),
+    @('Restore Everything also removes the exclusions ZeroHook added', '4oCc5YWo6YOo5oGi5aSN4oCd5Lmf56e76ZmkIFplcm9Ib29rIOa3u+WKoOeahOaOkumZpOmhuQ=='),
+    @('Excluding a folder also excludes its game executables', '5o6S6Zmk5paH5Lu25aS55pe25Lmf5o6S6Zmk5YW25Lit55qE5ri45oiP5Y+v5omn6KGM5paH5Lu2'),
+    @('Dismiss', '5YWz6Zet'),
+    @('Rescan Games', '6YeN5paw5omr5o+P5ri45oiP'),
+    @('DETECTED GAMES & LIBRARIES', '5qOA5rWL5Yiw55qE5ri45oiP5LiO5ri45oiP5bqT'),
+    @('Search detected games or libraries...', '5pCc57Si5qOA5rWL5Yiw55qE5ri45oiP5oiW5ri45oiP5bqTLi4u'),
+    @('ACTIVE WINDOWS DEFENDER EXCLUSIONS', '5b2T5YmNIFdpbmRvd3MgRGVmZW5kZXIg5o6S6Zmk6aG5'),
+    @('Filter active exclusions...', '562b6YCJ5b2T5YmN5o6S6Zmk6aG5Li4u'),
+    @('PC Diagnostics', '55S16ISR6K+K5pat'),
+    @('PC Health Check', '55S16ISR5YGl5bq35qOA5p+l'),
+    @('DPC & Latency Check', 'RFBDIOS4juW7tui/n+ajgOafpQ=='),
+    @('MSI Mode & Interrupts', 'TVNJIOaooeW8j+S4juS4reaWrQ=='),
+    @('Read-only hardware & OS checks - ZeroHook changes nothing here', '5Y+q6K+756Gs5Lu25LiO57O757uf5qOA5p+lIC0gWmVyb0hvb2sg5LiN5Lya5L+u5pS55Lu75L2V5YaF5a65'),
+    @('Open PC Diagnostics to run check...', '5omT5byA4oCc55S16ISR6K+K5pat4oCd5Lul6L+Q6KGM5qOA5p+lLi4u'),
+    @('Checks RAM speed (XMP/EXPO), monitor Hz, ReBAR, HAGS, Windowed/VRR, Power Plan, Game Mode, Core isolation, FTH, WerSvc, Page file and Drive health.', '5qOA5p+l5YaF5a2Y6aKR546H77yIWE1QL0VYUE/vvInjgIHmmL7npLrlmajliLfmlrDnjofjgIFSZUJBUuOAgUhBR1PjgIHnqpflj6PljJYvVlJS44CB55S15rqQ6K6h5YiS44CB5ri45oiP5qih5byP44CB5qC45b+D6ZqU56a744CBRlRI44CBV2VyU3Zj44CB6aG16Z2i5paH5Lu25LiO56OB55uY5YGl5bq344CC'),
+    @('Start check', '5byA5aeL5qOA5p+l'),
+    @('Duration:', '5pe26ZW/77ya'),
+    @('Copy report', '5aSN5Yi25oql5ZGK'),
+    @('Save report (.txt)...', '5L+d5a2Y5oql5ZGKICgudHh0KS4uLg=='),
+    @('Clear', '5riF56m6'),
+    @('Ready. Leave your PC idle (hands off mouse/keyboard) for a clean baseline.', '5bCx57uq44CC6K+36K6p55S16ISR5L+d5oyB56m66Zey77yI5LiN6KaB5pON5L2c6byg5qCHL+mUruebmO+8ieS7peiOt+W+l+W5suWHgOeahOWfuue6v+OAgg=='),
+    @('TIMER JITTER (99% / WORST)', '5a6a5pe25Zmo5oqW5Yqo77yIOTklIC8g5pyA5beu77yJ'),
+    @('WORST DRIVER DPC / ISR', '5pyA5beu6amx5YqoIERQQyAvIElTUg=='),
+    @('BUSIEST CPU (INTERRUPTS)', '5pyA57mB5b+ZIENQVe+8iOS4reaWre+8iQ=='),
+    @('Reading PCI devices...', '5q2j5Zyo6K+75Y+WIFBDSSDorr7lpIcuLi4='),
+    @('PCI GPU, network, storage, USB and audio controllers: Message-Signaled Interrupts (MSI) vs legacy shared line IRQs and CPU affinity policy.', 'UENJIOaYvuWNoeOAgee9kee7nOOAgeWtmOWCqOOAgVVTQiDkuI7pn7PpopHmjqfliLblmajvvJrmtojmga/kv6Hlj7fkuK3mlq3vvIhNU0nvvInkuI7kvKDnu5/lhbHkuqsgSVJR77yM5Lul5Y+KIENQVSDkurLlkozmgKfnrZbnlaXjgII='),
+    @('Windows Errors', 'V2luZG93cyDplJnor68='),
+    @('Crashes, freezes and driver errors', '5bSp5rqD44CB5Y2h5q275LiO6amx5Yqo6ZSZ6K+v'),
+    @('Reading Windows Event Viewer...', '5q2j5Zyo6K+75Y+WIFdpbmRvd3Mg5LqL5Lu25p+l55yL5ZmoLi4u'),
+    @('Copy All', '5aSN5Yi25YWo6YOo'),
+    @('Open Event Viewer', '5omT5byA5LqL5Lu25p+l55yL5Zmo'),
+    @('Read from Windows Event Viewer. ZeroHook only reads these logs; it never clears or changes them.', '5LuOIFdpbmRvd3Mg5LqL5Lu25p+l55yL5Zmo6K+75Y+W44CCWmVyb0hvb2sg5Y+q6K+75Y+W6L+Z5Lqb5pel5b+X77yM5LiN5Lya5riF6Zmk5oiW5L+u5pS544CC')
+)) {
+    $en = [string]$pair[0]
+    $zh = ConvertFrom-ZeroHookBase64 ([string]$pair[1])
+    $Script:ZeroHookZhMap[$en] = $zh
+    $Script:ZeroHookEnMap[$zh] = $en
+}
+
+$diagEn = "Diagnostics $([char]0x25BE)"
+$diagZh = ConvertFrom-ZeroHookBase64 '6K+K5patIOKWvg=='
+$Script:ZeroHookZhMap[$diagEn] = $diagZh
+$Script:ZeroHookEnMap[$diagZh] = $diagEn
+$reapplyEn = "$([char]0x21BB) Reapply"
+$reapplyZh = ConvertFrom-ZeroHookBase64 '4oa7IOmHjeaWsOW6lOeUqA=='
+$Script:ZeroHookZhMap[$reapplyEn] = $reapplyZh
+$Script:ZeroHookEnMap[$reapplyZh] = $reapplyEn
+
+$Script:ZeroHookLangRules = @()
+foreach ($rule in @(
+    @{ En = '^(\d+)\s*/\s*(\d+)\s+BLOCKED - (\d+) STILL ON$'; Zh = '^(\d+)\s*/\s*(\d+)\s+\u5DF2\u62E6\u622A - (\d+) \u4ECD\u5728\u8FD0\u884C$'; ToZh = 'JDEgLyAkMiDlt7Lmi6bmiKogLSAkMyDku43lnKjov5DooYw='; ToEn = '$1 / $2 BLOCKED - $3 STILL ON' },
+    @{ En = '^(\d+)\s*/\s*(\d+)\s+BLOCKED$'; Zh = '^(\d+)\s*/\s*(\d+)\s+\u5DF2\u62E6\u622A$'; ToZh = 'JDEgLyAkMiDlt7Lmi6bmiKo='; ToEn = '$1 / $2 BLOCKED' },
+    @{ En = '^(\d+)\s*/\s*(\d+)\s+BLOCKED \+ DVR ON$'; Zh = '^(\d+)\s*/\s*(\d+)\s+\u5DF2\u62E6\u622A \+ DVR \u5F00\u542F$'; ToZh = 'JDEgLyAkMiDlt7Lmi6bmiKogKyBEVlIg5byA5ZCv'; ToEn = '$1 / $2 BLOCKED + DVR ON' },
+    @{ En = '^(\d+)\s*/\s*(\d+)\s+BLOCKED \+ DVR OFF$'; Zh = '^(\d+)\s*/\s*(\d+)\s+\u5DF2\u62E6\u622A \+ DVR \u5173\u95ED$'; ToZh = 'JDEgLyAkMiDlt7Lmi6bmiKogKyBEVlIg5YWz6Zet'; ToEn = '$1 / $2 BLOCKED + DVR OFF' },
+    @{ En = '^(\d+)\s*/\s*(\d+)\s+BLOCKED \+ DVR KEPT$'; Zh = '^(\d+)\s*/\s*(\d+)\s+\u5DF2\u62E6\u622A \+ DVR \u4FDD\u7559$'; ToZh = 'JDEgLyAkMiDlt7Lmi6bmiKogKyBEVlIg5L+d55WZ'; ToEn = '$1 / $2 BLOCKED + DVR KEPT' },
+    @{ En = '^NO DLLS \+ DVR ON$'; Zh = '^\u672A\u53D1\u73B0 DLL \+ DVR \u5F00\u542F$'; ToZh = '5pyq5Y+R546wIERMTCArIERWUiDlvIDlkK8='; ToEn = 'NO DLLS + DVR ON' },
+    @{ En = '^NO DLLS \+ DVR OFF$'; Zh = '^\u672A\u53D1\u73B0 DLL \+ DVR \u5173\u95ED$'; ToZh = '5pyq5Y+R546wIERMTCArIERWUiDlhbPpl60='; ToEn = 'NO DLLS + DVR OFF' },
+    @{ En = '^NO DLLS \+ DVR KEPT$'; Zh = '^\u672A\u53D1\u73B0 DLL \+ DVR \u4FDD\u7559$'; ToZh = '5pyq5Y+R546wIERMTCArIERWUiDkv53nlZk='; ToEn = 'NO DLLS + DVR KEPT' },
+    @{ En = '^(\d+)\s*/\s*(\d+)\s+OFF$'; Zh = '^(\d+)\s*/\s*(\d+)\s+\u5DF2\u5173\u95ED$'; ToZh = 'JDEgLyAkMiDlt7LlhbPpl60='; ToEn = '$1 / $2 OFF' },
+    @{ En = '^(\d+)\s*/\s*(\d+)\s+MANUAL$'; Zh = '^(\d+)\s*/\s*(\d+)\s+\u624B\u52A8$'; ToZh = 'JDEgLyAkMiDmiYvliqg='; ToEn = '$1 / $2 MANUAL' },
+    @{ En = '^(\d+) kept \(Exclusions\)$'; Zh = '^(\d+) \u9879\u5DF2\u4FDD\u7559\uFF08\u6392\u9664\u5217\u8868\uFF09$'; ToZh = 'JDEg6aG55bey5L+d55WZ77yI5o6S6Zmk5YiX6KGo77yJ'; ToEn = '$1 kept (Exclusions)' },
+    @{ En = '^ENABLED \((.+)\)$'; Zh = '^\u5DF2\u542F\u7528\uFF08(.+)\uFF09$'; ToZh = '5bey5ZCv55So77yIJDHvvIk='; ToEn = 'ENABLED ($1)' },
+    @{ En = '^Running apps \((\d+)\)$'; Zh = '^\u8FD0\u884C\u4E2D\u7684\u5E94\u7528 \((\d+)\)$'; ToZh = '6L+Q6KGM5Lit55qE5bqU55SoICgkMSk='; ToEn = 'Running apps ($1)' },
+    @{ En = '^Auto-Run: ON$'; Zh = '^\u81EA\u52A8\u8FD0\u884C\uFF1A\u5F00\u542F$'; ToZh = '6Ieq5Yqo6L+Q6KGM77ya5byA5ZCv'; ToEn = 'Auto-Run: ON' },
+    @{ En = '^Auto-Run: OFF$'; Zh = '^\u81EA\u52A8\u8FD0\u884C\uFF1A\u5173\u95ED$'; ToZh = '6Ieq5Yqo6L+Q6KGM77ya5YWz6Zet'; ToEn = 'Auto-Run: OFF' },
+    @{ En = '^(.*?)\s*\|\s*Made by GS\s*\|\s*$'; Zh = '^(.*?)\s*\|\s*\u4F5C\u8005\uFF1AGS\s*\|\s*$'; ToZh = 'JDEgIHwgIOS9nOiAhe+8mkdTICB8'; ToEn = '$1  |  Made by GS  |' }
+)) {
+    $rule['ToZh'] = ConvertFrom-ZeroHookBase64 ([string]$rule['ToZh'])
+    $Script:ZeroHookLangRules += $rule
+}
+
+$Script:ZeroHookLang = 'en'
+try {
+    $langSettings = Read-ZeroHookSettings
+    if ($langSettings -and $langSettings.PSObject.Properties['InterfaceLanguage'] -and ([string]$langSettings.InterfaceLanguage).ToLowerInvariant() -eq 'zh') {
+        $Script:ZeroHookLang = 'zh'
+    }
+} catch { Write-DiagnosticSkip -Source "SETTINGS" -Context "Read interface language" -Target $SettingsFile -ErrorRecord $_ }
+
+function Translate-ZeroHookText {
+    param([string]$Text)
+    if ([string]::IsNullOrEmpty($Text)) { return $Text }
+    if ($Script:ZeroHookLang -eq 'zh') {
+        if ($Script:ZeroHookZhMap.ContainsKey($Text)) { return $Script:ZeroHookZhMap[$Text] }
+        foreach ($rule in $Script:ZeroHookLangRules) {
+            if ($Text -match $rule['En']) { return [regex]::Replace($Text, $rule['En'], [string]$rule['ToZh']) }
+        }
+    } else {
+        if ($Script:ZeroHookEnMap.ContainsKey($Text)) { return $Script:ZeroHookEnMap[$Text] }
+        foreach ($rule in $Script:ZeroHookLangRules) {
+            if ($Text -match $rule['Zh']) { return [regex]::Replace($Text, $rule['Zh'], [string]$rule['ToEn']) }
+        }
+    }
+    return $Text
+}
+
+function Set-ZeroHookRunText {
+    param($Run)
+    if (-not $Run) { return }
+    $newText = Translate-ZeroHookText ([string]$Run.Text)
+    if ($newText -ne [string]$Run.Text) { $Run.Text = $newText }
+}
+
+function Apply-ZeroHookLanguage {
+    if (-not $Window) { return }
+    $queue = [System.Collections.Generic.Queue[object]]::new()
+    $queue.Enqueue($Window)
+    if ($PopDiagnostics -and $PopDiagnostics.Child) { $queue.Enqueue($PopDiagnostics.Child) }
+    while ($queue.Count -gt 0) {
+        $obj = $queue.Dequeue()
+        if ($null -eq $obj) { continue }
+        try {
+            if ($obj -is [System.Windows.Controls.TextBox] -or $obj -is [System.Windows.Controls.RichTextBox] -or $obj -is [System.Windows.Controls.PasswordBox] -or $obj -is [System.Windows.Controls.ComboBox] -or $obj -is [System.Windows.Controls.ComboBoxItem]) { continue }
+
+            $tip = [System.Windows.Controls.ToolTipService]::GetToolTip($obj)
+            if ($tip -is [string]) {
+                $newTip = Translate-ZeroHookText ([string]$tip)
+                if ($newTip -ne [string]$tip) { [System.Windows.Controls.ToolTipService]::SetToolTip($obj, $newTip) }
+            }
+
+            if ($obj -is [System.Windows.Controls.TextBlock]) {
+                if ($obj.Inlines.Count -gt 0) { foreach ($inline in $obj.Inlines) { if ($inline -is [System.Windows.Documents.Run]) { Set-ZeroHookRunText $inline } } }
+                else { $newText = Translate-ZeroHookText ([string]$obj.Text); if ($newText -ne [string]$obj.Text) { $obj.Text = $newText } }
+            } elseif ($obj -is [System.Windows.Documents.Hyperlink]) {
+                foreach ($inline in $obj.Inlines) { if ($inline -is [System.Windows.Documents.Run]) { Set-ZeroHookRunText $inline } }
+            } elseif ($obj -is [System.Windows.Controls.HeaderedContentControl]) {
+                if ($obj.Header -is [string]) { $newText = Translate-ZeroHookText ([string]$obj.Header); if ($newText -ne [string]$obj.Header) { $obj.Header = $newText } }
+                if ($obj.Content -is [string]) { $newText = Translate-ZeroHookText ([string]$obj.Content); if ($newText -ne [string]$obj.Content) { $obj.Content = $newText } }
+            } elseif ($obj -is [System.Windows.Controls.ContentControl]) {
+                if ($obj.Content -is [string]) { $newText = Translate-ZeroHookText ([string]$obj.Content); if ($newText -ne [string]$obj.Content) { $obj.Content = $newText } }
+            }
+
+            if ($obj -is [System.Windows.Controls.Primitives.Popup] -and $obj.Child) { $queue.Enqueue($obj.Child) }
+            if ($obj -is [System.Windows.Media.Visual]) {
+                $count = [System.Windows.Media.VisualTreeHelper]::GetChildrenCount($obj)
+                for ($i = 0; $i -lt $count; $i++) { $queue.Enqueue([System.Windows.Media.VisualTreeHelper]::GetChild($obj, $i)) }
+            }
+        } catch { }
+    }
+    if ($LnkUpdate) { foreach ($inline in $LnkUpdate.Inlines) { if ($inline -is [System.Windows.Documents.Run]) { Set-ZeroHookRunText $inline } } }
+}
+
+$Script:ZeroHookLangTimer = New-Object System.Windows.Threading.DispatcherTimer
+$Script:ZeroHookLangTimer.Interval = [TimeSpan]::FromMilliseconds(800)
+$Script:ZeroHookLangTimer.Add_Tick({ Apply-ZeroHookLanguage })
+
+function Set-ZeroHookLanguage {
+    param([ValidateSet("en", "zh")][string]$Lang, [switch]$Persist)
+    $Script:ZeroHookLang = $Lang
+    if ($BtnLanguage) {
+        $BtnLanguage.Content = if ($Lang -eq 'zh') { ConvertFrom-ZeroHookBase64 '5Lit5paH' } else { 'EN' }
+        $BtnLanguage.ToolTip = if ($Lang -eq 'zh') { 'Switch to English' } else { 'Switch interface language' }
+    }
+    if ($Persist) {
+        try { Save-ZeroHookSetting -Name "InterfaceLanguage" -Value $Lang }
+        catch { Write-DiagnosticSkip -Source "SETTINGS" -Context "Save interface language" -Target $SettingsFile -ErrorRecord $_ }
+    }
+    if ($Lang -eq 'zh') { if (-not $Script:ZeroHookLangTimer.IsEnabled) { $Script:ZeroHookLangTimer.Start() } }
+    else { if ($Script:ZeroHookLangTimer.IsEnabled) { $Script:ZeroHookLangTimer.Stop() } }
+    Apply-ZeroHookLanguage
+}
+
 $Xaml = @"
 <Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
@@ -18664,6 +18939,8 @@ $ThemeResources
 
         <DockPanel Grid.Row="0" Margin="0,0,0,12" LastChildFill="True">
             <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+                <Button x:Name="BtnLanguage" Content="EN" Width="42" Padding="6,0" FontSize="11" Margin="0,0,8,0"
+                        ToolTip="Switch interface language"/>
                 <Button x:Name="BtnSystemScan" Content="Share System Scan" Foreground="#A78BFA" Margin="0,0,8,0"
                         ToolTip="Save an anonymized scan of your PC for GS (services, programs, tasks, startup entries, apps, drivers, Vulkan layers and recent crashes), so new bloat and hooks can be added"/>
                 <Button x:Name="BtnDiagnostics" Content="Diagnostics &#x25BE;"
@@ -19368,6 +19645,7 @@ $ImgHeaderLogo        = $Window.FindName("ImgHeaderLogo")
 $MainTabs             = $Window.FindName("MainTabs")
 $BtnDiagnostics       = $Window.FindName("BtnDiagnostics")
 $PopDiagnostics       = $Window.FindName("PopDiagnostics")
+$BtnLanguage          = $Window.FindName("BtnLanguage")
 $BtnDiagExportProfile = $Window.FindName("BtnDiagExportProfile")
 $BtnDiagImportProfile = $Window.FindName("BtnDiagImportProfile")
 $BtnSaveBugReport     = $Window.FindName("BtnSaveBugReport")
@@ -19534,6 +19812,8 @@ $BtnEvRefresh          = $Window.FindName("BtnEvRefresh")
 $BtnEvCopyAll          = $Window.FindName("BtnEvCopyAll")
 $BtnEvOpenViewer       = $Window.FindName("BtnEvOpenViewer")
 $TxtEvCopyNote         = $Window.FindName("TxtEvCopyNote")
+
+Set-ZeroHookLanguage -Lang $Script:ZeroHookLang
 
 $Script:PcHealthTabLoaded = $false
 $Script:PcHealthItems     = @()
@@ -39923,6 +40203,7 @@ $BtnSaveBugReport.Add_Click({
     }
 })
 $BtnOpenLogs.Add_Click({ Invoke-UiAction "Open logs folder" { Open-LogsFolder } })
+$BtnLanguage.Add_Click({ Set-ZeroHookLanguage -Lang $(if ($Script:ZeroHookLang -eq 'zh') { 'en' } else { 'zh' }) -Persist })
 $BtnSystemScan.Add_Click({ Invoke-UiAction "Share system scan" { Invoke-SystemScanForGS } })
 $LnkUpdate.Add_Click({ Invoke-UiAction "Check for updates" { Invoke-UpdateLinkClick } })
 $BtnPatchNotes.Content = "Patch notes (v$AppDisplayVersion)"
