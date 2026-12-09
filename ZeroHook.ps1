@@ -18708,7 +18708,53 @@ foreach ($pair in @(
     @('Reading Windows Event Viewer...', '5q2j5Zyo6K+75Y+WIFdpbmRvd3Mg5LqL5Lu25p+l55yL5ZmoLi4u'),
     @('Copy All', '5aSN5Yi25YWo6YOo'),
     @('Open Event Viewer', '5omT5byA5LqL5Lu25p+l55yL5Zmo'),
-    @('Read from Windows Event Viewer. ZeroHook only reads these logs; it never clears or changes them.', '5LuOIFdpbmRvd3Mg5LqL5Lu25p+l55yL5Zmo6K+75Y+W44CCWmVyb0hvb2sg5Y+q6K+75Y+W6L+Z5Lqb5pel5b+X77yM5LiN5Lya5riF6Zmk5oiW5L+u5pS544CC')
+    @('Read from Windows Event Viewer. ZeroHook only reads these logs; it never clears or changes them.', '5LuOIFdpbmRvd3Mg5LqL5Lu25p+l55yL5Zmo6K+75Y+W44CCWmVyb0hvb2sg5Y+q6K+75Y+W6L+Z5Lqb5pel5b+X77yM5LiN5Lya5riF6Zmk5oiW5L+u5pS544CC'),
+
+    @('Vulkan layer', 'VnVsa2FuIOWbvuWxgg=='),
+    @('Vulkan layers', 'VnVsa2FuIOWbvuWxgg=='),
+    @('Game capture', '5ri45oiP5oiq5Zu+'),
+    @('Service', '5pyN5Yqh'),
+    @('Services', '5pyN5Yqh'),
+    @('Startup entry', '5ZCv5Yqo6aG5'),
+    @('Startup entries', '5ZCv5Yqo6aG5'),
+    @('Startup shortcut', '5ZCv5Yqo5b+r5o235pa55byP'),
+    @('Startup shortcuts', '5ZCv5Yqo5b+r5o235pa55byP'),
+    @('Scheduled task', '6K6h5YiS5Lu75Yqh'),
+    @('Scheduled tasks', '6K6h5YiS5Lu75Yqh'),
+    @('Windows setting', 'V2luZG93cyDorr7nva4='),
+    @('Windows settings', 'V2luZG93cyDorr7nva4='),
+    @('Process', '6L+b56iL'),
+    @('Processes', '6L+b56iL'),
+    @('hook', '6ZKp5a2Q'),
+    @('hooks', '6ZKp5a2Q'),
+    @('startup app or task', '5ZCv5Yqo5bqU55So5oiW5Lu75Yqh'),
+    @('startup apps and tasks', '5ZCv5Yqo5bqU55So5LiO5Lu75Yqh'),
+    @('Windows or browser setting', 'V2luZG93cyDmiJbmtY/op4jlmajorr7nva4='),
+    @('Windows and browser settings', 'V2luZG93cyDkuI7mtY/op4jlmajorr7nva4='),
+    @('Game DVR', '5ri45oiPIERWUg=='),
+    @('Game DVR still on', '5ri45oiPIERWUiDku43lnKjov5DooYw='),
+    @('ALL ITEMS', '5omA5pyJ6aG555uu'),
+    @('RUNNING APPS', '6L+Q6KGM5Lit55qE5bqU55So'),
+    @('ALL APPS', '5omA5pyJ5bqU55So'),
+    @('STEAM', 'U3RlYW0='),
+    @('DISCORD', 'RGlzY29yZA=='),
+    @('EPIC / EOS', 'RXBpYyAvIEVPUw=='),
+    @('EA / ORIGIN', 'RUEgLyBPcmlnaW4='),
+    @('UBISOFT', 'VWJpc29mdA=='),
+    @('GOG GALAXY', 'R09HIEdhbGF4eQ=='),
+    @('MEDAL', 'TWVkYWw='),
+    @('RTSS / RIVATUNER', 'UlRTUyAvIFJpdmFUdW5lcg=='),
+    @('MSI AFTERBURNER', 'TVNJIEFmdGVyYnVybmVy'),
+    @('NVIDIA', 'TlZJRElB'),
+    @('AMD', 'QU1E'),
+    @('WINDOWS', 'V2luZG93cw=='),
+    @('TELEMETRY', '6YGl5rWL'),
+    @('PRIVACY', '6ZqQ56eB'),
+    @('BACKGROUND UPDATERS', '5ZCO5Y+w5pu05paw56iL5bqP'),
+    @('XBOX', 'WGJveA=='),
+    @('OTHER', '5YW25LuW'),
+    @('ACTIVITY & SCAN LOG - ALL APPS  [ALL ITEMS]', '5rS75Yqo5LiO5omr5o+P5pel5b+XIC0g5omA5pyJ5bqU55SoICBb5omA5pyJ6aG555uuXQ=='),
+    @('Windows turns Game Mode on only for the games on its own list. This window shows which of your games are on it and adds the ones that aren''t, one at a time or all at once, the same way as ''Remember this is a game'' in Game Bar. Remove takes a game off again. Game Mode''s own switch in Windows Settings isn''t changed. Worth it most on a Ryzen 9 with two CCDs (7900X3D, 7950X3D, 9900X, 9950X, 9900X3D, 9950X3D, 9950X3D2, 7945HX3D), where AMD''s driver keeps a game on one CCD only in Game Mode. On other CPUs the gain is small. Add games only, not tools or launchers.', 'V2luZG93cyDlj6rkuLroh6rouqvliJfooajkuK3nmoTmuLjmiI/lvIDlkK/muLjmiI/mqKHlvI/jgILmraTnqpflj6PkvJrmmL7npLrkvaDnmoTlk6rkupvmuLjmiI/lnKjliJfooajkuK3vvIzlubbpgJDkuKrmiJbkuIDmrKHmgKfmt7vliqDmnKrliqDlhaXnmoTmuLjmiI/vvIzmlYjmnpznrYnlkIzkuo7muLjmiI/moI/kuK3nmoTigJzorrDkvY/ov5nmmK/muLjmiI/igJ3jgILigJznp7vpmaTigJ3kvJrmiormuLjmiI/ku47liJfooajkuK3liKDpmaTjgIJXaW5kb3dzIOiuvue9rumHjOeahOa4uOaIj+aooeW8j+W8gOWFs+S4jeS8muiiq+aUueWKqOOAguWvueaLpeacieS4pOS4qiBDQ0Qg55qEIFJ5emVuIDnvvIg3OTAwWDNE44CBNzk1MFgzROOAgTk5MDBY44CBOTk1MFjjgIE5OTAwWDNE44CBOTk1MFgzROOAgTk5NTBYM0Qy44CBNzk0NUhYM0TvvInmlLbnm4rmnIDlpKfvvIzlm6DkuLogQU1EIOmpseWKqOWcqOa4uOaIj+aooeW8j+S4i+WPquaKiua4uOaIj+S/neaMgeWcqOS4gOS4qiBDQ0Qg5LiK44CC5YW25LuWIENQVSDnmoTmlLbnm4rlvojlsI/jgILlj6rmt7vliqDmuLjmiI/vvIzkuI3opoHmt7vliqDlt6XlhbfmiJblkK/liqjlmajjgII=')
 )) {
     $en = [string]$pair[0]
     $zh = ConvertFrom-ZeroHookBase64 ([string]$pair[1])
@@ -18742,7 +18788,9 @@ foreach ($rule in @(
     @{ En = '^Running apps \((\d+)\)$'; Zh = '^\u8FD0\u884C\u4E2D\u7684\u5E94\u7528 \((\d+)\)$'; ToZh = '6L+Q6KGM5Lit55qE5bqU55SoICgkMSk='; ToEn = 'Running apps ($1)' },
     @{ En = '^Auto-Run: ON$'; Zh = '^\u81EA\u52A8\u8FD0\u884C\uFF1A\u5F00\u542F$'; ToZh = '6Ieq5Yqo6L+Q6KGM77ya5byA5ZCv'; ToEn = 'Auto-Run: ON' },
     @{ En = '^Auto-Run: OFF$'; Zh = '^\u81EA\u52A8\u8FD0\u884C\uFF1A\u5173\u95ED$'; ToZh = '6Ieq5Yqo6L+Q6KGM77ya5YWz6Zet'; ToEn = 'Auto-Run: OFF' },
-    @{ En = '^(.*?)\s*\|\s*Made by GS\s*\|\s*$'; Zh = '^(.*?)\s*\|\s*\u4F5C\u8005\uFF1AGS\s*\|\s*$'; ToZh = 'JDEgIHwgIOS9nOiAhe+8mkdTICB8'; ToEn = '$1  |  Made by GS  |' }
+    @{ En = '^(.*?)\s*\|\s*Made by GS\s*\|\s*$'; Zh = '^(.*?)\s*\|\s*\u4F5C\u8005\uFF1AGS\s*\|\s*$'; ToZh = 'JDEgIHwgIOS9nOiAhe+8mkdTICB8'; ToEn = '$1  |  Made by GS  |' },
+
+    @{ En = '^Patch notes \(v(.+)\)$'; Zh = '^\u66F4\u65B0\u8BF4\u660E\uFF08v(.+)\uFF09$'; ToZh = '5pu05paw6K+05piO77yIdiQx77yJ'; ToEn = 'Patch notes (v$1)' }
 )) {
     $rule['ToZh'] = ConvertFrom-ZeroHookBase64 ([string]$rule['ToZh'])
     $Script:ZeroHookLangRules += $rule
@@ -18773,6 +18821,48 @@ function Translate-ZeroHookText {
     return $Text
 }
 
+$Script:ZeroHookLogRules = @()
+foreach ($rule in @(
+    @{ En = '\[TURNED OFF\]'; Zh = 'W+W3suWFs+mXrV0=' },
+    @{ En = '\[BLOCKED FOR GAMES\]'; Zh = 'W+S4uua4uOaIj+aLpuaIql0=' },
+    @{ En = '\[TURNED ON\]'; Zh = 'W+W3suW8gOWQr10=' },
+    @{ En = 'Xbox Game Bar startup tips \(''Show tips when I start a game''\)'; Zh = 'WGJveCDmuLjmiI/moI/lkK/liqjmj5DnpLrvvIjigJzlvIDlp4vmuLjmiI/ml7bmmL7npLrmj5DnpLrigJ3vvIk=' },
+    @{ En = 'controller Xbox button'; Zh = '5omL5p+EIFhib3gg5oyJ6ZKu' },
+    @{ En = 'Windows settings:'; Zh = 'V2luZG93cyDorr7nva7vvJo=' },
+    @{ En = 'Windows Settings:'; Zh = 'V2luZG93cyDorr7nva7vvJo=' },
+    @{ En = 'No (\d+) of (\d+) still active'; Zh = '5LuN5pyJICQxIC8gJDIg6aG55Zyo6L+Q6KGM' },
+    @{ En = 'not blocked \(option is off\)'; Zh = '5pyq5oum5oiq77yI6YCJ6aG55bey5YWz6Zet77yJ' },
+    @{ En = 'all blocked'; Zh = '5bey5YWo6YOo5oum5oiq' },
+    @{ En = 'or click ''Patch notes'' at the bottom right to see what changed\.'; Zh = '5oiW54K55Ye75Y+z5LiL6KeS55qE4oCc5pu05paw6K+05piO4oCd5p+l55yL5pu05pS544CC' },
+    @{ En = 'click ''Block Everything'' to apply them'; Zh = '54K55Ye74oCc5YWo6YOo5oum5oiq4oCd5Lul5bqU55So' },
+    @{ En = 'Updated from v(.+?) to v(.+?)\.'; Zh = '5bey5LuOIHYkMSDmm7TmlrDliLAgdiQy44CC' },
+    @{ En = 'active items under your enabled options can now be blocked'; Zh = '5bey5ZCv55So6YCJ6aG55LiL55qE5rS75Yqo6aG555uu546w5Zyo5Y+v5Lul5oum5oiq' },
+    @{ En = 'click \[\+\] to show'; Zh = '54K55Ye7IFsrXSDlsZXlvIA=' },
+    @{ En = 'option is off'; Zh = '6YCJ6aG55bey5YWz6Zet' },
+    @{ En = 'still active'; Zh = '5LuN5Zyo6L+Q6KGM' },
+    @{ En = 'items'; Zh = '6aG5' }
+)) {
+    $rule['Zh'] = ConvertFrom-ZeroHookBase64 ([string]$rule['Zh'])
+    $Script:ZeroHookLogRules += $rule
+}
+
+function Translate-ZeroHookLogText {
+    param([string]$Text)
+    if ([string]::IsNullOrEmpty($Text)) { return $Text }
+    $result = $Text
+    foreach ($rule in $Script:ZeroHookLogRules) {
+        $result = [regex]::Replace($result, $rule['En'], [string]$rule['Zh'])
+    }
+    return $result
+}
+
+function Set-ZeroHookLogRunText {
+    param($Run)
+    if (-not $Run) { return }
+    $newText = Translate-ZeroHookLogText ([string]$Run.Text)
+    if ($newText -ne [string]$Run.Text) { $Run.Text = $newText }
+}
+
 function Set-ZeroHookRunText {
     param($Run)
     if (-not $Run) { return }
@@ -18789,12 +18879,22 @@ function Apply-ZeroHookLanguage {
         $obj = $queue.Dequeue()
         if ($null -eq $obj) { continue }
         try {
-            if ($obj -is [System.Windows.Controls.TextBox] -or $obj -is [System.Windows.Controls.RichTextBox] -or $obj -is [System.Windows.Controls.PasswordBox] -or $obj -is [System.Windows.Controls.ComboBox] -or $obj -is [System.Windows.Controls.ComboBoxItem]) { continue }
+            if ($obj -is [System.Windows.Controls.TextBox] -or ($obj -is [System.Windows.Controls.RichTextBox] -and $obj.Name -ne 'LogBox') -or $obj -is [System.Windows.Controls.PasswordBox] -or $obj -is [System.Windows.Controls.ComboBox] -or $obj -is [System.Windows.Controls.ComboBoxItem]) { continue }
 
             $tip = [System.Windows.Controls.ToolTipService]::GetToolTip($obj)
             if ($tip -is [string]) {
                 $newTip = Translate-ZeroHookText ([string]$tip)
                 if ($newTip -ne [string]$tip) { [System.Windows.Controls.ToolTipService]::SetToolTip($obj, $newTip) }
+            }
+
+            if ($obj -is [System.Windows.Controls.RichTextBox] -and $obj.Name -eq 'LogBox') {
+                foreach ($block in $obj.Document.Blocks) {
+                    if ($block -is [System.Windows.Documents.Paragraph]) {
+                        foreach ($inline in $block.Inlines) {
+                            if ($inline -is [System.Windows.Documents.Run]) { Set-ZeroHookLogRunText $inline }
+                        }
+                    }
+                }
             }
 
             if ($obj -is [System.Windows.Controls.TextBlock]) {
@@ -18835,7 +18935,12 @@ function Set-ZeroHookLanguage {
         catch { Write-DiagnosticSkip -Source "SETTINGS" -Context "Save interface language" -Target $SettingsFile -ErrorRecord $_ }
     }
     if ($Lang -eq 'zh') { if (-not $Script:ZeroHookLangTimer.IsEnabled) { $Script:ZeroHookLangTimer.Start() } }
-    else { if ($Script:ZeroHookLangTimer.IsEnabled) { $Script:ZeroHookLangTimer.Stop() } }
+    else {
+        if ($Script:ZeroHookLangTimer.IsEnabled) { $Script:ZeroHookLangTimer.Stop() }
+        if ($Script:LastPerAppRender -and (Get-Command Render-PerAppSummary -ErrorAction SilentlyContinue)) {
+            try { Render-PerAppSummary -AppFilter $Script:LastPerAppRender.AppFilter -CategoryFilter $Script:LastPerAppRender.CategoryFilter -KeepScroll } catch { }
+        }
+    }
     Apply-ZeroHookLanguage
 }
 
@@ -31653,7 +31758,11 @@ function Render-PerAppSummary {
         default     { "ALL ITEMS" }
     }
     $HeaderTitle = "ACTIVITY & SCAN LOG - $AppFilter  [$CatLabel]"
-    $TxtLogHeader.Text = $HeaderTitle
+    if ($Script:ZeroHookLang -eq 'zh') {
+        $zhFilter = Translate-ZeroHookText $AppFilter
+        $zhCat = Translate-ZeroHookText $CatLabel
+        $TxtLogHeader.Text = "$(ConvertFrom-ZeroHookBase64 '5rS75Yqo5LiO5omr5o+P5pel5b+XIC0g')$zhFilter  [$zhCat]"
+    } else { $TxtLogHeader.Text = $HeaderTitle }
     $LogBox.Document.Blocks.Clear()
     $render = [PSCustomObject]@{ AppFilter = $AppFilter; CategoryFilter = $CategoryFilter; Expanded = @{} }
     $Script:LastPerAppRender = $render
@@ -32397,21 +32506,21 @@ function Update-TotalLine {
             if (-not $part -or [int]$part.Total -le 0) { continue }
             $blocked += [int]$part.Blocked
             $total += [int]$part.Total
-            $noun = if ([int]$part.Total -eq 1) { $part.One } else { $part.Many }
-            if ([int]$part.Blocked -ge [int]$part.Total) { $texts.Add("$($part.Total) $noun") } else { $texts.Add("$($part.Blocked) of $($part.Total) $noun") }
+            $noun = Translate-ZeroHookText $(if ([int]$part.Total -eq 1) { $part.One } else { $part.Many })
+            if ([int]$part.Blocked -ge [int]$part.Total) { $texts.Add("$($part.Total) $noun") } else { $texts.Add("$($part.Blocked) / $($part.Total) $noun") }
         }
         # Windows game capture (Game DVR) is one switch; the hooks card shows it as "+ DVR OFF"
         if (-not $DvrKept) {
             $total++
-            if ($DvrOff) { $blocked++; $texts.Add("Game DVR") } else { $texts.Add("Game DVR still on") }
+            if ($DvrOff) { $blocked++; $texts.Add((Translate-ZeroHookText "Game DVR")) } else { $texts.Add((Translate-ZeroHookText "Game DVR still on")) }
         }
         $stillOn = $total - $blocked
-        if ($total -eq 0) { $TxtTotalStatus.Text = "NOTHING FOUND"; $TxtTotalStatus.Foreground = $BrushGreen }
-        elseif ($stillOn -le 0) { $TxtTotalStatus.Text = "$blocked / $total BLOCKED"; $TxtTotalStatus.Foreground = $BrushGreen }
-        else { $TxtTotalStatus.Text = "$blocked / $total BLOCKED - $stillOn STILL ON"; $TxtTotalStatus.Foreground = $BrushYellow }
+        if ($total -eq 0) { $TxtTotalStatus.Text = Translate-ZeroHookText "NOTHING FOUND"; $TxtTotalStatus.Foreground = $BrushGreen }
+        elseif ($stillOn -le 0) { $TxtTotalStatus.Text = Translate-ZeroHookText "$blocked / $total BLOCKED"; $TxtTotalStatus.Foreground = $BrushGreen }
+        else { $TxtTotalStatus.Text = Translate-ZeroHookText "$blocked / $total BLOCKED - $stillOn STILL ON"; $TxtTotalStatus.Foreground = $BrushYellow }
         $dot = [string][char]0x00B7
-        $TxtTotalParts.Text = ($texts -join "  $dot  ")
-        $TxtTotalKept.Text = if ($Kept -gt 0) { "$Kept kept (Exclusions)" } else { "" }
+        $TxtTotalParts.Text = Translate-ZeroHookText ($texts -join "  $dot  ")
+        $TxtTotalKept.Text = if ($Kept -gt 0) { Translate-ZeroHookText "$Kept kept (Exclusions)" } else { "" }
         $tip = "Everything ZeroHook found on this PC that it blocks, and how much of it is blocked now:`n" + (@($texts | ForEach-Object { "  $_" }) -join "`n")
         $tip += "`n`nNot counted: items on your Exclusions List and items whose option is unticked."
         $TotalBar.ToolTip = $tip
@@ -32494,10 +32603,10 @@ function Update-Dashboard {
     $setSub = {
         param($Box, [string]$Base, [int]$Kept)
         $Box.Inlines.Clear()
-        [void]$Box.Inlines.Add((New-Object System.Windows.Documents.Run $Base))
+        [void]$Box.Inlines.Add((New-Object System.Windows.Documents.Run (Translate-ZeroHookText $Base)))
         if ($Kept -gt 0) {
             [void]$Box.Inlines.Add((New-Object System.Windows.Documents.Run "  $dot  "))
-            $keptRun = New-Object System.Windows.Documents.Run "$Kept kept (Exclusions)"
+            $keptRun = New-Object System.Windows.Documents.Run (Translate-ZeroHookText "$Kept kept (Exclusions)")
             $keptRun.Foreground = $BrushYellow
             [void]$Box.Inlines.Add($keptRun)
         }
@@ -40206,7 +40315,7 @@ $BtnOpenLogs.Add_Click({ Invoke-UiAction "Open logs folder" { Open-LogsFolder } 
 $BtnLanguage.Add_Click({ Set-ZeroHookLanguage -Lang $(if ($Script:ZeroHookLang -eq 'zh') { 'en' } else { 'zh' }) -Persist })
 $BtnSystemScan.Add_Click({ Invoke-UiAction "Share system scan" { Invoke-SystemScanForGS } })
 $LnkUpdate.Add_Click({ Invoke-UiAction "Check for updates" { Invoke-UpdateLinkClick } })
-$BtnPatchNotes.Content = "Patch notes (v$AppDisplayVersion)"
+$BtnPatchNotes.Content = Translate-ZeroHookText "Patch notes (v$AppDisplayVersion)"
 $BtnPatchNotes.Add_Click({ Invoke-UiAction "Open patch notes" { Show-PatchNotesWindow } })
 $ChkAutoUpdate.IsChecked = [bool](Get-AutoInstallUpdates)
 $ChkAutoUpdate.Add_Click({ Invoke-UiAction "Toggle automatic updates" { Invoke-ToggleAutoInstallUpdates } })
